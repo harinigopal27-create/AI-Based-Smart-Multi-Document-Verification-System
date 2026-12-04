@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document | DocVerify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .upload-page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .upload-heading {
+            margin-bottom: 25px;
+        }
+
+        .upload-heading h2 {
+            color: var(--text);
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .upload-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .upload-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .upload-form-card,
+        .upload-info-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 5px 20px rgba(20, 40, 80, 0.05);
+        }
+
+        .upload-form-card h3,
+        .upload-info-card h3 {
+            color: var(--text);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .upload-description,
+        .upload-info-card > p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group select,
+        .form-group input[type="text"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.1);
+        }
+
+        .field-help {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .upload-submit {
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            padding: 14px 18px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .upload-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        .upload-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #uploadMessage {
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 23px;
+        }
+
+        .info-icon {
+            min-width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #edf2ff;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .info-item h4 {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .info-item p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .security-note {
+            margin-top: 10px;
+            padding: 16px;
+            background: #fff8e8;
+            border: 1px solid #f5e3b8;
+            border-radius: 10px;
+        }
+
+        .security-note strong {
+            display: block;
+            color: #805b12;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .security-note p {
+            color: #755d2d;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 850px) {
+            .upload-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .upload-form-card,
+            .upload-info-card {
+                padding: 19px;
+            }
+
+            .upload-heading h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>DocVerify AI</h2>
+            <p data-en="Document Verification"
+               data-ta="ஆவண சரிபார்ப்பு">
+                Document Verification
+            </p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">
+                <span>▦</span>
+                <span data-en="Dashboard" data-ta="முகப்பு">
+                    Dashboard
+                </span>
+            </a>
+
+            <a href="upload.html" class="active">
+                <span>↑</span>
+                <span data-en="Upload Document" data-ta="ஆவணத்தைப் பதிவேற்றவும்">
+                    Upload Document
+                </span>
+            </a>
+
+            <a href="documents.html">
+                <span>▤</span>
+                <span data-en="My Documents" data-ta="எனது ஆவணங்கள்">
+                    My Documents
+                </span>
+            </a>
+
+            <a href="ocr.html">
+                <span>⌕</span>
+                <span data-en="OCR Extraction" data-ta="உரைப் பிரித்தெடுத்தல்">
+                    OCR Extraction
+                </span>
+            </a>
+
+            <button id="logoutButton" type="button">
+                <span>↪</span>
+                <span data-en="Logout" data-ta="வெளியேறு">
+                    Logout
+                </span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2 data-en="Document Upload"
+                    data-ta="ஆவணப் பதிவேற்றம்">
+                    Document Upload
+                </h2>
+                <p data-en="Upload and verify your documents securely."
+                   data-ta="உங்கள் ஆவணங்களைப் பாதுகாப்பாகப் பதிவேற்றி சரிபார்க்கவும்.">
+                    Upload and verify your documents securely.
+                </p>
+            </div>
+
+            <div class="language-selector">
+                <label for="siteLanguage"
+                       data-en="Language"
+                       data-ta="மொழி">
+                    Language
+                </label>
+
+                <select id="siteLanguage">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+            </div>
+        </header>
+
+        <section class="upload-page">
+
+            <!-- Page Heading -->
+            <div class="upload-heading">
+                <h2 data-en="Upload Your Document"
+                    data-ta="உங்கள் ஆவணத்தைப் பதிவேற்றவும்">
+                    Upload Your Document
+                </h2>
+
+                <p data-en="Submit your document for text extraction and verification."
+                   data-ta="உரைப் பிரித்தெடுத்தல் மற்றும் சரிபார்ப்பிற்காக உங்கள் ஆவணத்தைச் சமர்ப்பிக்கவும்.">
+                    Submit your document for text extraction and verification.
+                </p>
+            </div>
+
+            <div class="upload-container">
+
+                <!-- Upload Form -->
+                <div class="upload-form-card">
+
+                    <h3 data-en="Document Details"
+                        data-ta="ஆவண விவரங்கள்">
+                        Document Details
+                    </h3>
+
+                    <p class="upload-description"
+                       data-en="Enter the document details and select the file you want to upload."
+                       data-ta="ஆவண விவரங்களை உள்ளிட்டு பதிவேற்ற விரும்பும் கோப்பைத் தேர்ந்தெடுக்கவும்.">
+                        Enter the document details and select the file you want to upload.
+                    </p>
+
+                    <form id="uploadForm" enctype="multipart/form-data">
+
+                        <div class="form-group">
+                            <label for="documentName"
+                                   data-en="Document Name"
+                                   data-ta="ஆவணத்தின் பெயர்">
+                                Document Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="documentName"
+                                name="documentName"
+                                placeholder="Enter document name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="documentType"
+                                   data-en="Document Type"
+                                   data-ta="ஆவண வகை">
+                                Document Type
+                            </label>
+
+                            <select id="documentType"
+                                    name="documentType"
+                                    required>
+
+                                <option value=""
+                                        data-en="Select Document Type"
+                                        data-ta="ஆவண வகையைத் தேர்ந்தெடுக்கவும்">
+                                    Select Document Type
+                                </option>
+
+                                <option value="AADHAAR"
+                                        data-en="Aadhaar Card"
+                                        data-ta="ஆதார் அட்டை">
+                                    Aadhaar Card
+                                </option>
+
+                                <option value="PAN_CARD"
+                                        data-en="PAN Card"
+                                        data-ta="பான் அட்டை">
+                                    PAN Card
+                                </option>
+
+                                <option value="PASSPORT"
+                                        data-en="Passport"
+                                        data-ta="கடவுச்சீட்டு">
+                                    Passport
+                                </option>
+
+                                <option value="DRIVING_LICENSE"
+                                        data-en="Driving Licence"
+                                        data-ta="ஓட்டுநர் உரிமம்">
+                                    Driving Licence
+                                </option>
+
+                                <option value="VOTER_ID"
+                                        data-en="Voter ID"
+                                        data-ta="வாக்காளர் அடையாள அட்டை">
+                                    Voter ID
+                                </option>
+
+                                <option value="RATION_CARD"
+                                        data-en="Ration Card"
+                                        data-ta="குடும்ப அட்டை">
+                                    Ration Card
+                                </option>
+
+                                <option value="BIRTH_CERTIFICATE"
+                                        data-en="Birth Certificate"
+                                        data-ta="பிறப்புச் சான்றிதழ்">
+                                    Birth Certificate
+                                </option>
+
+                                <option value="INCOME_CERTIFICATE"
+                                        data-en="Income Certificate"
+                                        data-ta="வருமானச் சான்றிதழ்">
+                                    Income Certificate
+                                </option>
+
+                                <option value="COMMUNITY_CERTIFICATE"
+                                        data-en="Community Certificate"
+                                        data-ta="சமூகச் சான்றிதழ்">
+                                    Community Certificate
+                                </option>
+
+                                <option value="NATIVITY_CERTIFICATE"
+                                        data-en="Nativity Certificate"
+                                        data-ta="இருப்பிடச் சான்றிதழ்">
+                                    Nativity Certificate
+                                </option>
+
+                                <option value="MARKSHEET"
+                                        data-en="Marksheet"
+                                        data-ta="மதிப்பெண் பட்டியல்">
+                                    Marksheet
+                                </option>
+
+                                <option value="DEGREE_CERTIFICATE"
+                                        data-en="Degree Certificate"
+                                        data-ta="பட்டச் சான்றிதழ்">
+                                    Degree Certificate
+                                </option>
+
+                                <option value="CERTIFICATE"
+                                        data-en="Other Certificate"
+                                        data-ta="பிற சான்றிதழ்கள்">
+                                    Other Certificate
+                                </option>
+
+                                <option value="EXPERIENCE_LETTER"
+                                        data-en="Experience Letter"
+                                        data-ta="பணி அனுபவச் சான்றிதழ்">
+                                    Experience Letter
+                                </option>
+
+                                <option value="OTHER"
+                                        data-en="Other"
+                                        data-ta="மற்றவை">
+                                    Other
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="documentFile"
+                                   data-en="Choose Document File"
+                                   data-ta="ஆவணக் கோப்பைத் தேர்ந்தெடுக்கவும்">
+                                Choose Document File
+                            </label>
+
+                            <input
+                                type="file"
+                                id="documentFile"
+                                name="file"
+                                accept=".pdf,.png,.jpg,.jpeg"
+                                required
+                            >
+
+                            <p class="field-help"
+                               data-en="Supported formats: PDF, PNG, JPG and JPEG. Maximum file size: 10 MB."
+                               data-ta="ஆதரிக்கப்படும் கோப்பு வடிவங்கள்: PDF, PNG, JPG மற்றும் JPEG. அதிகபட்ச கோப்பு அளவு: 10 MB.">
+                                Supported formats: PDF, PNG, JPG and JPEG. Maximum file size: 10 MB.
+                            </p>
+                        </div>
+
+                        <button type="submit"
+                                id="uploadButton"
+                                class="upload-submit"
+                                data-en="Upload Document"
+                                data-ta="ஆவணத்தைப் பதிவேற்றவும்">
+                            Upload Document
+                        </button>
+
+                        <div id="uploadMessage" role="status"></div>
+
+                    </form>
+                </div>
+
+                <!-- Upload Guidelines -->
+                <div class="upload-info-card">
+
+                    <h3 data-en="Upload Guidelines"
+                        data-ta="பதிவேற்ற வழிகாட்டுதல்கள்">
+                        Upload Guidelines
+                    </h3>
+
+                    <p data-en="Follow these guidelines for a smooth document verification process."
+                       data-ta="ஆவண சரிபார்ப்பு செயல்முறையை எளிதாக்க இந்த வழிகாட்டுதல்களைப் பின்பற்றவும்.">
+                        Follow these guidelines for a smooth document verification process.
+                    </p>
+
+                    <!-- Guideline 01 -->
+                    <div class="info-item">
+                        <div class="info-icon">01</div>
+
+                        <div>
+                            <h4 data-en="Choose Document Type"
+                                data-ta="ஆவண வகையைத் தேர்ந்தெடுக்கவும்">
+                                Choose Document Type
+                            </h4>
+
+                            <p data-en="Select the category that matches your document."
+                               data-ta="உங்கள் ஆவணத்திற்குப் பொருத்தமான வகையைத் தேர்ந்தெடுக்கவும்.">
+                                Select the category that matches your document.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Guideline 02 -->
+                    <div class="info-item">
+                        <div class="info-icon">02</div>
+
+                        <div>
+                            <h4 data-en="Upload Clear Documents"
+                                data-ta="தெளிவான ஆவணங்களைப் பதிவேற்றவும்">
+                                Upload Clear Documents
+                            </h4>
+
+                            <p data-en="Ensure the document is readable and all details are visible."
+                               data-ta="ஆவணம் தெளிவாகப் படிக்கக்கூடியதாகவும் அனைத்து விவரங்களும் தெரியும்படியும் இருக்க வேண்டும்.">
+                                Ensure the document is readable and all details are visible.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Guideline 03 -->
+                    <div class="info-item">
+                        <div class="info-icon">03</div>
+
+                        <div>
+                            <h4 data-en="Supported File Size"
+                                data-ta="ஆதரிக்கப்படும் கோப்பு அளவு">
+                                Supported File Size
+                            </h4>
+
+                            <p data-en="Upload files up to 10 MB in the supported formats."
+                               data-ta="ஆதரிக்கப்படும் கோப்பு வடிவங்களில் 10 MB வரை உள்ள கோப்புகளைப் பதிவேற்றலாம்.">
+                                Upload files up to 10 MB in the supported formats.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Guideline 04 -->
+                    <div class="info-item">
+                        <div class="info-icon">04</div>
+
+                        <div>
+                            <h4 data-en="Certificate Support"
+                                data-ta="சான்றிதழ்களுக்கான ஆதரவு">
+                                Certificate Support
+                            </h4>
+
+                            <p data-en="Course, internship, workshop, training, hackathon and participation certificates are supported as certificate uploads."
+                               data-ta="பாடநெறி, இன்டர்ன்ஷிப், பயிலரங்கம், பயிற்சி, ஹேக்கத்தான் மற்றும் பங்கேற்புச் சான்றிதழ்களைப் பதிவேற்றலாம்.">
+                                Course, internship, workshop, training, hackathon and participation certificates are supported as certificate uploads.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Document Security -->
+                    <div class="security-note">
+
+                        <strong data-en="Document Security"
+                                data-ta="ஆவணப் பாதுகாப்பு">
+                            Document Security
+                        </strong>
+
+                        <p data-en="Upload only documents you are authorized to submit. Successful text extraction does not by itself confirm document authenticity."
+                           data-ta="நீங்கள் சமர்ப்பிக்க அனுமதி பெற்ற ஆவணங்களை மட்டுமே பதிவேற்றவும். உரையை வெற்றிகரமாகப் பிரித்தெடுப்பது மட்டும் ஆவணத்தின் உண்மைத்தன்மையை உறுதிப்படுத்தாது.">
+                            Upload only documents you are authorized to submit. Successful text extraction does not by itself confirm document authenticity.
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/language.js"></script>
+<script src="js/upload.js"></script>
+
+</body>
+</html>

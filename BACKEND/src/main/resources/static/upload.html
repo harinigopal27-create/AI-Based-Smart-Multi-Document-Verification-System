@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document | DocVerify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <h2 data-i18n="appName">DocVerify AI</h2>
+
+        <nav>
+            <a href="dashboard.html" data-i18n="dashboard">Dashboard</a>
+            <a href="upload.html" class="active" data-i18n="upload">Upload Document</a>
+            <a href="documents.html" data-i18n="documents">My Documents</a>
+            <a href="ocr.html" data-i18n="ocr">OCR Text Extraction</a>
+        </nav>
+
+        <button id="logoutButton" type="button" data-i18n="logout">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1 data-i18n="upload">Upload Document</h1>
+
+            <select id="siteLanguage" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+        </header>
+
+        <section class="content-card">
+
+            <h2 data-i18n="upload">Upload Document</h2>
+
+            <form id="uploadForm">
+
+                <label for="documentType" data-i18n="documentType">
+                    Document Type
+                </label>
+
+                <select id="documentType" required>
+                    <option value="" data-i18n="selectDocumentType">
+                        Select Document Type
+                    </option>
+                    <option value="AADHAAR">Aadhaar Card</option>
+                    <option value="PAN_CARD">PAN Card</option>
+                    <option value="PASSPORT">Passport</option>
+                    <option value="DRIVING_LICENSE">Driving Licence</option>
+                    <option value="VOTER_ID">Voter ID</option>
+                    <option value="RATION_CARD">Ration Card</option>
+                    <option value="BIRTH_CERTIFICATE">Birth Certificate</option>
+                    <option value="INCOME_CERTIFICATE">Income Certificate</option>
+                    <option value="COMMUNITY_CERTIFICATE">Community Certificate</option>
+                    <option value="NATIVITY_CERTIFICATE">Nativity Certificate</option>
+                    <option value="MARKSHEET">Marksheet</option>
+                    <option value="DEGREE_CERTIFICATE">Degree Certificate</option>
+                    <option value="EXPERIENCE_LETTER">Experience Letter</option>
+                    <option value="OTHER">Other</option>
+                </select>
+
+                <label for="documentFile" data-i18n="selectFile">
+                    Select Document
+                </label>
+
+                <input
+                    type="file"
+                    id="documentFile"
+                    accept=".pdf,.png,.jpg,.jpeg,.bmp,.tif,.tiff"
+                    required>
+
+                <p>Supported formats: PDF, PNG, JPG, JPEG, BMP and TIFF. Maximum size: 10 MB.</p>
+
+                <button type="submit" id="uploadButton" data-i18n="uploadDocument">
+                    Upload Document
+                </button>
+
+                <p id="uploadMessage" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/language.js"></script>
+<script src="js/upload.js"></script>
+
+</body>
+</html>

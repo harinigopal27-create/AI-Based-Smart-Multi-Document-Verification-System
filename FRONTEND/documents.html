@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Documents | DocVerify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <h2 data-i18n="appName">DocVerify AI</h2>
+
+        <nav>
+            <a href="dashboard.html" data-i18n="dashboard">Dashboard</a>
+            <a href="upload.html" data-i18n="upload">Upload Document</a>
+            <a href="documents.html" class="active" data-i18n="documents">My Documents</a>
+            <a href="ocr.html" data-i18n="ocr">OCR Text Extraction</a>
+        </nav>
+
+        <button id="logoutButton" type="button" data-i18n="logout">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1 data-i18n="documents">My Documents</h1>
+
+            <select id="siteLanguage" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+        </header>
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h2 data-i18n="documents">My Documents</h2>
+
+                <button
+                    type="button"
+                    id="refreshDocumentsButton"
+                    data-i18n="refresh">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="documentName">Document Name</th>
+                            <th data-i18n="documentType">Document Type</th>
+                            <th data-i18n="status">Status</th>
+                            <th data-i18n="documentId">Document ID</th>
+                            <th data-i18n="uploadedAt">Uploaded At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="documentsTableBody">
+                        <tr>
+                            <td colspan="5" data-i18n="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/language.js"></script>
+<script src="js/documents.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+
+# Java and Maven
+BACKEND/target/
+*.class
+*.jar
+
+# Uploaded documents
+BACKEND/document-storage/
+
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+application-local.properties
+
+# IDE
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+
+# Windows and macOS
+Thumbs.db
+.DS_Store
+FRONTEND.zip
+FRONTEND.zip

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | DocVerify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h1 data-i18n="appName">DocVerify AI</h1>
+        <h2 data-i18n="register">Create Account</h2>
+
+        <label for="registerLanguage" data-i18n="selectLanguage">Select Language</label>
+        <select id="registerLanguage">
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+        </select>
+
+        <form id="registerFormElement">
+
+            <label for="registerName" data-i18n="fullName">Full Name</label>
+            <input
+                type="text"
+                id="registerName"
+                placeholder="Full Name"
+                data-i18n-placeholder="fullName"
+                minlength="2"
+                maxlength="100"
+                required>
+
+            <label for="registerEmail" data-i18n="email">Email Address</label>
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Email Address"
+                data-i18n-placeholder="email"
+                maxlength="150"
+                required>
+
+            <label for="registerPassword" data-i18n="password">Password</label>
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="At least 8 characters"
+                minlength="8"
+                maxlength="72"
+                required>
+
+            <button type="submit" id="registerButton" data-i18n="createAccount">
+                Create Account
+            </button>
+
+            <p id="registerMessage" role="alert"></p>
+        </form>
+
+        <p>
+            <span data-i18n="haveAccount">Already have an account?</span>
+            <a href="login.html" data-i18n="login">Login</a>
+        </p>
+
+    </div>
+</div>
+
+<script src="js/language.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

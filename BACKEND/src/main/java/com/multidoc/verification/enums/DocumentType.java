@@ -1,0 +1,21 @@
+
+package com.multidoc.verification.enums;
+
+public enum DocumentType {
+
+    AADHAAR,
+    PAN_CARD,
+    PASSPORT,
+    DRIVING_LICENSE,
+    VOTER_ID,
+    RATION_CARD,
+    BIRTH_CERTIFICATE,
+    INCOME_CERTIFICATE,
+    COMMUNITY_CERTIFICATE,
+    NATIVITY_CERTIFICATE,
+    MARKSHEET,
+    DEGREE_CERTIFICATE,
+    CERTIFICATE,
+    EXPERIENCE_LETTER,
+    OTHER
+}

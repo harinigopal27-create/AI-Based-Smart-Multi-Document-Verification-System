@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Text Extraction | DocVerify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <h2 data-i18n="appName">DocVerify AI</h2>
+
+        <nav>
+            <a href="dashboard.html" data-i18n="dashboard">Dashboard</a>
+            <a href="upload.html" data-i18n="upload">Upload Document</a>
+            <a href="documents.html" data-i18n="documents">My Documents</a>
+            <a href="ocr.html" class="active" data-i18n="ocr">OCR Text Extraction</a>
+        </nav>
+
+        <button id="logoutButton" type="button" data-i18n="logout">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1 data-i18n="ocr">OCR Text Extraction</h1>
+
+            <select id="siteLanguage" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+        </header>
+
+        <section class="content-card">
+
+            <h2 data-i18n="ocr">OCR Text Extraction</h2>
+
+            <form id="ocrForm">
+
+                <label for="ocrDocumentId" data-i18n="enterDocumentId">
+                    Enter Document ID
+                </label>
+
+                <input
+                    type="text"
+                    id="ocrDocumentId"
+                    placeholder="Enter Document ID"
+                    data-i18n-placeholder="enterDocumentId"
+                    required>
+
+                <label for="ocrLanguage" data-i18n="selectLanguage">
+                    Select Language
+                </label>
+
+                <select id="ocrLanguage">
+                    <option value="eng">English</option>
+                    <option value="tam">தமிழ்</option>
+                    <option value="eng+tam">English and Tamil</option>
+                </select>
+
+                <button type="submit" id="extractButton" data-i18n="extractText">
+                    Extract Text
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="content-card" id="ocrResultArea" hidden>
+
+            <h2 data-i18n="extractedText">Extracted Text</h2>
+
+            <pre id="extractedText"></pre>
+
+            <button type="button" id="printReportButton" data-i18n="printReport">
+                Print OCR Report
+            </button>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/language.js"></script>
+<script src="js/ocr.js"></script>
+
+</body>
+</html>
